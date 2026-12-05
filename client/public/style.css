@@ -37,7 +37,6 @@ input[aria-invalid], textarea[aria-invalid] { border:2px solid var(--danger); }
 button.bar-button { display:block; width:100%; text-align:start; background:transparent; color:var(--text); border:1px solid transparent; padding:4px; }
 button.bar-button[aria-pressed=true] { border-color:var(--main); background:var(--soft); }
 button.bar-button .bar { display:block; }
-
 .hero .row { justify-content:center; margin-top:16px; }
 /* Doctor cards: 3 in a row, the last row is centered */
 .doctors { display:flex; flex-wrap:wrap; justify-content:center; gap:16px; margin:16px 0; }
@@ -46,7 +45,6 @@ button.bar-button .bar { display:block; }
 @media (max-width:1024px) {
   .doctors .card { width:calc((100% - 16px) / 2); }
 }
-
 /* Mobile (375px): 1 card per row, tighter spacing, easy-to-tap buttons */
 @media (max-width:600px) {
   .doctors .card { width:100%; }
@@ -58,7 +56,6 @@ button.bar-button .bar { display:block; }
   .time { max-width:none; }
   button, .button { min-height:44px; }
 }
-
 /* Bookings: one wide row each */
 .list { display:grid; gap:12px; margin:16px 0; }
 .appt { border-inline-start:6px solid var(--main); }

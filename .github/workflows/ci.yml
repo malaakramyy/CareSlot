@@ -1,5 +1,6 @@
-# CI/CD: test on every push; deploy main if tests pass
-name: CI-CD
+# CI: run all tests on every push and pull request.
+# Hosting (Railway) redeploys by itself from GitHub; a red test run is the signal not to merge.
+name: CI
 on:
   push:
   pull_request:
@@ -20,9 +21,3 @@ jobs:
         with: { node-version: 22 }
       - run: npm install
       - run: npm test
-  deploy:
-    needs: test
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    runs-on: ubuntu-latest
-    steps:
-      - run: curl --fail -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"

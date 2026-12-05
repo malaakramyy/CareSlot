@@ -11,7 +11,7 @@ import manage from './routes/manage.js';
 import { openapi, docsPage } from './docs.js';
 
 const app = express();
-app.set('trust proxy', 1); // Needed to read the real user IP behind Render
+app.set('trust proxy', 1); // Needed to read the real user IP behind the hosting proxy (Railway)
 app.disable('x-powered-by');
 app.use(securityHeaders);
 

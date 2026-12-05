@@ -36,7 +36,9 @@ export const PAYMENT = { cash: 'Cash at the clinic', card: 'Credit/debit card on
 export function countdown(value) {
   const minutes = Math.max(0, Math.round((new Date(value) - Date.now()) / 60000));
   if (minutes < 60) return `in ${minutes} min`;
-  return minutes < 1440 ? `in ${Math.floor(minutes / 60)} h` : `in ${Math.floor(minutes / 1440)} days`;
+  if (minutes < 1440) return `in ${Math.floor(minutes / 60)} h`;
+  const days = Math.floor(minutes / 1440);
+  return `in ${days} ${days === 1 ? 'day' : 'days'}`;
 }
 
 // Turn form fields into an object
