@@ -1,4 +1,4 @@
-# Hugging Face Space (Docker) for CareSlot
+# Container image for CareSlot (used by Railway)
 FROM node:22-slim
 
 WORKDIR /app
@@ -11,13 +11,10 @@ RUN npm install --no-audit --no-fund
 COPY . .
 RUN npm run build
 
-# Hugging Face expects the app on port 7860
+# The hosting platform (Railway) provides the PORT variable at run time
 ENV NODE_ENV=production
-ENV PORT=7860
-EXPOSE 7860
-
-# Hugging Face runs containers as user 1000 (the "node" user)
 USER node
 
-# Apply any new migrations (safe to repeat), then start the server
-CMD ["sh", "-c", "npm run migrate && npm start"]
+# Start the server right away so the health check (/api/health) passes quickly.
+# Database migrations are run once by hand: npm run migrate
+CMD ["npm", "start"]
