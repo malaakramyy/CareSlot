@@ -1,0 +1,50 @@
+// Login sessions and role permissions (RBAC)
+import crypto from 'node:crypto';
+import { query } from './db/pool.js';
+import { HttpError } from './errors.js';
+
+// We store a hash of the token, never the token itself
+const sha = (token) => crypto.createHash('sha256').update(token).digest('hex');
+
+// Read the session cookie from the request
+export function readToken(req) {
+  const match = (req.headers.cookie || '').match(/(?:^|;\s*)sid=([a-f0-9]+)/);
+  return match ? match[1] : null;
+}
+
+function cookie(value, maxAge) {
+  const secure = process.env.NODE_ENV === 'production' ? '; Secure' : '';
+  // HttpOnly = JavaScript in the browser cannot read this cookie
+  return `sid=${value}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${maxAge}${secure}`;
+}
+
+export async function startSession(res, userId) {
+  const token = crypto.randomBytes(32).toString('hex');
+  await query("INSERT INTO sessions VALUES ($1,$2, now() + interval '7 days')", [sha(token), userId]);
+  res.setHeader('Set-Cookie', cookie(token, 7 * 24 * 3600));
+}
+
+export async function endSession(req, res) {
+  const token = readToken(req);
+  if (token) await query('DELETE FROM sessions WHERE token_hash = $1', [sha(token)]);
+  res.setHeader('Set-Cookie', cookie('', 0));
+}
+
+export async function findUser(req) {
+  const token = readToken(req);
+  if (!token) return null;
+  const [user] = await query(
+    `SELECT u.id, u.name, u.email, u.role FROM sessions s JOIN users u ON u.id = s.user_id
+     WHERE s.token_hash = $1 AND s.expires_at > now()`, [sha(token)]);
+  return user || null;
+}
+
+// Put requireRole('admin') before any route you want to protect
+export function requireRole(...roles) {
+  return async (req, res, next) => {
+    req.user = await findUser(req);
+    if (!req.user) throw new HttpError(401, 'Please log in');
+    if (roles.length && !roles.includes(req.user.role)) throw new HttpError(403, 'Not allowed');
+    next();
+  };
+}

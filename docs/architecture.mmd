@@ -1,0 +1,9 @@
+flowchart LR
+  B[Browser: React SPA] -- HTTPS /api/v1 --> E[Express server]
+  B <-- WebSocket /ws --> E
+  E -- SQL with parameters --> P[(PostgreSQL on Neon)]
+  E -- signed upload --> C[Cloudinary]
+  J[Reminder job every 10 min] --> P
+  J --> E
+  G[GitHub Actions: test then deploy] --> R[Render hosting]
+  R --> E

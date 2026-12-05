@@ -1,0 +1,51 @@
+erDiagram
+  users ||--o{ sessions : has
+  users ||--o| doctors : "is a"
+  doctors ||--o{ doctor_specialties : has
+  specialties ||--o{ doctor_specialties : has
+  doctors ||--o{ slots : offers
+  slots ||--o{ appointments : "booked as"
+  users ||--o{ appointments : books
+  appointments ||--o{ medical_files : has
+  users ||--o{ notifications : receives
+  users { int id PK
+    text name
+    text email UK
+    text password_hash
+    text role }
+  sessions { text token_hash PK
+    int user_id FK
+    timestamptz expires_at }
+  doctors { int id PK
+    int user_id FK
+    text city
+    int fee
+    int experience
+    text bio }
+  specialties { int id PK
+    text name UK }
+  doctor_specialties { int doctor_id PK
+    int specialty_id PK }
+  slots { int id PK
+    int doctor_id FK
+    timestamptz starts_at
+    bool is_booked }
+  appointments { int id PK
+    int slot_id FK
+    int patient_id FK
+    text reason
+    text urgency
+    text status
+    text payment_method
+    int rating
+    bool reminded }
+  medical_files { int id PK
+    int appointment_id FK
+    text name
+    text mime
+    text url
+    text data }
+  notifications { int id PK
+    int user_id FK
+    text message
+    bool is_read }

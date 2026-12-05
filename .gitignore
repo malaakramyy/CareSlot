@@ -1,0 +1,5 @@
+node_modules/
+.env
+.env.test
+tests/.ui-bundle.mjs
+client/public/app.js
