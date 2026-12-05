@@ -7,11 +7,27 @@ td,th{border:1px solid #c9ceda;padding:5px 7px;text-align:left;vertical-align:to
 img{max-width:100%}figure{margin:8px 0;break-inside:avoid}figcaption{font-size:9pt;color:#555;text-align:center}
 .erd{max-height:560px;display:block;margin:6px auto}.shots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mob img{max-height:380px;display:block;margin:auto}
+.cover{text-align:center;height:255mm;break-after:page;display:flex;flex-direction:column;justify-content:center}.cover .uni{font-size:18pt;font-weight:700;margin:0}.cover .course{font-size:13pt;margin:6px 0 40px}.cover .kind{font-size:12pt;color:#555;margin:0}.big{font-size:40pt!important;margin:6px 0!important}.cover .sub{font-size:14pt;margin:0 0 40px}.cover .sup{line-height:1.7;margin-bottom:30px}.team{width:80%;margin:0 auto 30px}.prog{color:#444}
 .pending{border:1.5px dashed #b45309;color:#92400e;padding:14px;text-align:center;margin:8px 0;font-size:9.5pt;break-inside:avoid}
 </style></head><body>
-<h1>CareSlot - Technical Report</h1>
-<p class="meta"><b>Course:</b> ______ &nbsp;·&nbsp; <b>Team:</b> Malak Ramy, Rana Tamer, Rawan Mohamed, Youssef Osama, Retaj Mahmoud<br>
-<b>Live URL:</b> https://careslot-production.up.railway.app/ &nbsp;·&nbsp; <b>Repository:</b> https://github.com/mslaakramyy/CareSlot</p>
+<section class="cover">
+<p class="uni">Egyptian Chinese University</p>
+<p class="course">Web and Network Programming (CSC3101)</p>
+<p class="kind">Course Project Report</p>
+<h1 class="big">CareSlot</h1>
+<p class="sub">Clinic Appointment Booking System</p>
+<p class="sup">Under the supervision of<br><b>Dr. Asmaa Hekal</b><br><b>Dr. Sherif Aboul</b></p>
+<table class="team"><tr><th>No.</th><th>Name</th><th>Student ID</th></tr>
+<tr><td>1</td><td>Malak Ramy Ahmed</td><td>692400721</td></tr>
+<tr><td>2</td><td>Rawan Mohamed Riyad</td><td>692400142</td></tr>
+<tr><td>3</td><td>Retaj Mahmoud Mansour</td><td>692400366</td></tr>
+<tr><td>4</td><td>Rana Tamer Mohamed</td><td>692400368</td></tr>
+<tr><td>5</td><td>Youssef Osama Thabet</td><td>692400682</td></tr></table>
+<p class="prog">Program: Computer Science and Information Systems<br>December 2026</p>
+</section>
+<h1 class="first">CareSlot - Technical Report</h1>
+<p class="meta"><b>Course:</b> Web and Network Programming (CSC3101) &nbsp;·&nbsp; <b>Supervisors:</b> Dr. Asmaa Hekal, Dr. Sherif Aboul<br>
+<b>Live URL:</b> https://careslot-production.up.railway.app/ &nbsp;·&nbsp; <b>Repository:</b> https://github.com/malaakramyy/CareSlot</p>
 
 <h2>1. Problem and scope</h2>
 <p>Booking a doctor by phone is slow and gives no status updates. CareSlot lets patients search, book a free time with a triage note and a payment method, and get an instant reply. Roles: Admin, Doctor, Patient. The clinic is closed on Fridays. Out of scope: a real payment gateway (the chosen method is only recorded), video calls, diagnosis.</p>

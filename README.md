@@ -4,7 +4,7 @@ Doctor appointment booking and triage: React + Express + PostgreSQL.
 ## Live links
 - Website: `https://careslot-production.up.railway.app/`
 - API docs: `/api/docs`  |  Health: `/api/health`
-- Repository: `https://github.com/mslaakramyy/CareSlot`
+- Repository: `https://github.com/malaakramyy/CareSlot`
 
 ## Test accounts (password `Password123`)
 | Role | Email |
