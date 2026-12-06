@@ -1,4 +1,5 @@
 // API documentation (Swagger / OpenAPI). ADD NEW ROUTES to this list
+// Each line: [method, path, short title, who can use it, example body, query names]
 const routes = [
   ['get', '/api/health', 'Health check', 'Public'],
   ['post', '/api/v1/auth/register', 'Register patient', 'Public', { name: 'Test User', email: 'a@b.com', password: 'Password123' }],
@@ -12,7 +13,8 @@ const routes = [
   ['get', '/api/v1/appointments', 'My appointments', 'Patient, Doctor', null, ['status', 'urgency', 'page']],
   ['patch', '/api/v1/appointments/{id}', 'Change status', 'Patient, Doctor', { status: 'confirmed' }],
   ['post', '/api/v1/appointments/{id}/rating', 'Rate visit', 'Patient', { rating: 5 }],
-  ['post', '/api/v1/appointments/{id}/files', 'Upload file (base64)', 'Patient', { name: 'a.pdf', mime: 'application/pdf', data: 'JVBERi0x' }],
+  ['post', '/api/v1/appointments/{id}/files', 'Upload file (base64)', 'Patient',
+    { name: 'a.pdf', mime: 'application/pdf', data: 'JVBERi0x' }],
   ['get', '/api/v1/appointments/{id}/files', 'List files', 'Patient, Doctor'],
   ['get', '/api/v1/files/{id}', 'Download file', 'Patient, Doctor'],
   ['get', '/api/v1/notifications', 'My notifications', 'Logged in'],
@@ -22,11 +24,13 @@ const routes = [
   ['delete', '/api/v1/slots/{id}', 'Delete slot', 'Doctor'],
   ['get', '/api/v1/admin/stats', 'Dashboard numbers', 'Admin', null, ['from', 'to']],
   ['get', '/api/v1/admin/appointments', 'Appointments by status', 'Admin', null, ['status', 'page', 'from', 'to']],
-  ['post', '/api/v1/admin/doctors', 'Add doctor', 'Admin', { name: 'Dr. New', email: 'new@b.com', password: 'Password123', city: 'Cairo', fee: 300, experience: 8, specialtyIds: [1] }],
+  ['post', '/api/v1/admin/doctors', 'Add doctor', 'Admin',
+    { name: 'Dr. New', email: 'new@b.com', password: 'Password123', city: 'Cairo', fee: 300, experience: 8, specialtyIds: [1] }],
   ['delete', '/api/v1/admin/doctors/{id}', 'Delete doctor', 'Admin'],
   ['post', '/api/v1/admin/specialties', 'Add specialty', 'Admin', { name: 'Urology' }],
 ];
 
+// Turn the list above into the OpenAPI format that Swagger understands
 const paths = {};
 for (const [method, path, summary, role, body, queries = []] of routes) {
   const parameters = queries.map((name) => ({ name, in: 'query', schema: { type: 'string' } }));

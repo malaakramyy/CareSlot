@@ -21,7 +21,7 @@ Doctor appointment booking and triage: React + Express + PostgreSQL.
 5. `npm run build` then `npm start`, and open http://localhost:3000
 
 ## Tests
-`npm test` runs 45 tests (30 API on a real database, 9 interface, 6 service). It erases the database in `.env.test`.
+`npm test` runs 20 tests (15 API on a real database, 3 interface, 2 service). It erases the database in `.env.test`.
 GitHub Actions runs the same tests on every push and pull request (`.github/workflows/ci.yml`).
 
 ## Deployment (Railway)
@@ -30,8 +30,8 @@ Railway builds the `Dockerfile` and redeploys from GitHub. Set these variables o
 Run `npm run migrate` and `npm run seed` once against the production database (seed needs `ALLOW_SEED=yes`).
 
 ## Team and branches
-Each member worked on a feature branch and opened a pull request that another member reviewed:
-`rana/auth-security`, `rawan/search-wildcards`, `retaj/upload-timeout`, `youssef/slot-date-limit`.
+Each member worked on a feature branch (created from the shared `refactor` branch) and opened a pull request that another member reviewed. When all pull requests were merged, `refactor` was merged into `main`:
+`malak/auth-app-shell`, `rana/search-booking`, `rawan/appointment-lifecycle`, `retaj/admin-dashboard`, `youssef/realtime-devops`.
 
 ## Architecture
 ![Architecture](docs/architecture.png)

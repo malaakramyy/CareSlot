@@ -53,20 +53,20 @@ img{max-width:100%}figure{margin:8px 0;break-inside:avoid}figcaption{font-size:9
 <b>Extras:</b> urgency triage, doctor ratings, dark mode, interactive API documentation at /api/docs, cloud upload (Cloudinary, with database storage when not configured).</p>
 
 <h2>6. Security</h2>
-<p>bcrypt hashing, hashed session tokens, server-side role and ownership checks, zod validation, password rule (letter and number), constant-time login for unknown emails, parameterized queries, LIKE wildcards escaped in search, React output escaping, Content-Security-Policy and Permissions-Policy, origin check, rate limiting with memory cleanup, file signature check, 15-second timeout on cloud upload, secrets in environment variables.</p>
+<p>bcrypt hashing, hashed session tokens in HTTP-only cookies, server-side role and ownership checks, zod validation, parameterized queries, React output escaping, Content-Security-Policy and other security headers, origin check, rate limiting, file signature check, secrets in environment variables.</p>
 
 <h2>7. Testing and deployment</h2>
-<p>45 automated tests: 30 API tests on a real PostgreSQL database, 9 interface tests and 6 service tests (no database, no internet). GitHub Actions runs them on every push and pull request with a PostgreSQL service container. Production runs on Railway with a managed PostgreSQL database; the build uses the project Dockerfile and migrations run at start.</p>
+<p>20 automated tests: 15 API tests on a real PostgreSQL database, 3 interface tests and 2 service tests (no database, no internet). GitHub Actions runs them on every push and pull request with a PostgreSQL service container. Production runs on Railway with a managed PostgreSQL database; the build uses the project Dockerfile and the migrations are run once by hand (npm run migrate).</p>
 <div class="pending">Screenshot pending: 9-ci-green.png<br>First pipeline run: all tests passed in GitHub Actions</div>
 
 <h2>8. Team work (Git)</h2>
-<p>Each member created a branch under her/his own name, committed, and opened a pull request that was reviewed by another member before merging.</p>
+<p>Each member created a branch under her/his own name from the shared refactor branch, committed, and opened a pull request that was reviewed by another member before merging. After all pull requests were merged, refactor was merged into main, which Railway deploys.</p>
 <table><tr><th>Member</th><th>Branch</th><th>Change</th></tr>
-<tr><td>Malak Ramy</td><td>main</td><td>Architecture, booking and payment flow, admin dashboard, deployment, documentation</td></tr>
-<tr><td>Rana Tamer</td><td>rana/auth-security</td><td>Password rule, timing-safe login, expired-session cleanup, Permissions-Policy header, rate-limit memory cleanup (+1 test)</td></tr>
-<tr><td>Rawan Mohamed</td><td>rawan/search-wildcards</td><td>% and _ searched as normal characters, page size constant (+3 tests)</td></tr>
-<tr><td>Youssef Osama</td><td>youssef/slot-date-limit</td><td>Doctor times limited to the next 90 days, page size constant (+4 tests)</td></tr>
-<tr><td>Retaj Mahmoud</td><td>retaj/upload-timeout</td><td>15-second upload timeout returning a clear 504, named constants for page size, file limit and clash window (+4 tests)</td></tr></table>
+<tr><td>Malak Ramy</td><td>malak/auth-app-shell</td><td>Login, sessions and roles, security headers and rate limit, page routing and login pages, authentication tests</td></tr>
+<tr><td>Rana Tamer</td><td>rana/search-booking</td><td>Doctor search with filters and pagination, booking with clash check and payment method, shared frontend parts</td></tr>
+<tr><td>Rawan Mohamed</td><td>rawan/appointment-lifecycle</td><td>Status rules, ratings, file upload and Cloudinary, database migrations, booking tests</td></tr>
+<tr><td>Retaj Mahmoud</td><td>retaj/admin-dashboard</td><td>Admin dashboard and charts, add and delete doctors, doctor times, top menu, admin and interface tests</td></tr>
+<tr><td>Youssef Osama</td><td>youssef/realtime-devops</td><td>WebSocket notifications, reminder job, API documentation, demo data, README and deployment</td></tr></table>
 <div class="pending">Screenshot pending: 10-github-prs.png<br>Pull requests of the team on GitHub</div>
 <p><b>AI assistance:</b> AI tools (Claude) were used during development for drafting and reviewing code and documentation. The team reviewed and tested the code, and each member can explain the part listed above.</p>
 

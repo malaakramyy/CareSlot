@@ -2,13 +2,17 @@
 import bcrypt from 'bcryptjs';
 import { pool, query } from './pool.js';
 
+// Safety: do not erase a real (production) database by mistake
 if (process.env.NODE_ENV === 'production' && process.env.ALLOW_SEED !== 'yes') {
   throw new Error('Set ALLOW_SEED=yes to seed a production database (it deletes all data)');
 }
 
+// Delete the old data and restart the id numbers from 1
 await query('TRUNCATE users, specialties RESTART IDENTITY CASCADE');
+// All demo accounts use the same password
 const hash = await bcrypt.hash('Password123', 10);
 
+// Add one user and return the new id
 async function addUser(name, email, role) {
   const [u] = await query(
     'INSERT INTO users (name,email,password_hash,role) VALUES ($1,$2,$3,$4) RETURNING id',
@@ -16,12 +20,12 @@ async function addUser(name, email, role) {
   return u.id;
 }
 
-// The three demo accounts
+// The demo accounts: one admin and two patients (the doctors come below)
 await addUser('Site Admin', 'admin@careslot.com', 'admin');
 const patientId = await addUser('Patient 1', 'patient1@careslot.com', 'patient');
 await addUser('Patient 2', 'patient2@careslot.com', 'patient');
 
-// ADD A NEW SPECIALTY HERE
+// ADD A NEW SPECIALTY HERE (the first one gets id 1, the second id 2 ...)
 const specialties = ['Cardiology', 'Dermatology', 'Pediatrics'];
 for (const name of specialties) await query('INSERT INTO specialties (name) VALUES ($1)', [name]);
 
@@ -34,9 +38,11 @@ const doctors = [
 
 for (let i = 0; i < doctors.length; i++) {
   const [name, city, fee, experience, specialtyIds] = doctors[i];
-  const email = `${name.split(' ')[0].toLowerCase()}@careslot.com`; // Same format for every doctor
+  // The login email is the first name + @careslot.com, for example malak@careslot.com
+  const email = `${name.split(' ')[0].toLowerCase()}@careslot.com`;
   const userId = await addUser(`Dr. ${name}`, email, 'doctor');
-  const [d] = await query('INSERT INTO doctors (user_id,city,fee,bio,experience) VALUES ($1,$2,$3,$4,$5) RETURNING id',
+  const [d] = await query(
+    'INSERT INTO doctors (user_id,city,fee,bio,experience) VALUES ($1,$2,$3,$4,$5) RETURNING id',
     [userId, city, fee, 'Specialist who takes time to listen to every patient. (Demo profile)', experience]);
   for (const s of specialtyIds) await query('INSERT INTO doctor_specialties VALUES ($1,$2)', [d.id, s]);
 
@@ -52,17 +58,19 @@ for (let i = 0; i < doctors.length; i++) {
   }
 }
 
-// A few bookings so the dashboard has data
+// A few bookings of the first doctor, so the dashboard has data
 const statuses = ['pending', 'confirmed', 'completed', 'completed', 'cancelled'];
 const slots = await query('SELECT id FROM slots WHERE doctor_id = 1 ORDER BY starts_at LIMIT 5');
 for (let i = 0; i < slots.length; i++) {
-  // Completed and cancelled visits belong to the past
+  // Completed and cancelled visits belong to the past (we move them back 30 days)
   if (statuses[i] === 'completed' || statuses[i] === 'cancelled') {
     await query("UPDATE slots SET starts_at = starts_at - interval '30 days' WHERE id = $1", [slots[i].id]);
   }
-  await query('INSERT INTO appointments (slot_id,patient_id,reason,urgency,status,rating,payment_method) VALUES ($1,$2,$3,$4,$5,$6,$7)',
+  await query(
+    'INSERT INTO appointments (slot_id,patient_id,reason,urgency,status,rating,payment_method) VALUES ($1,$2,$3,$4,$5,$6,$7)',
     [slots[i].id, patientId, 'Routine check-up (demo)', ['low', 'medium', 'high'][i % 3], statuses[i],
       statuses[i] === 'completed' ? 5 : null, ['cash', 'card', 'wallet'][i % 3]]);
+  // A cancelled visit leaves its time free; all other visits keep it booked
   if (statuses[i] !== 'cancelled') await query('UPDATE slots SET is_booked = TRUE WHERE id = $1', [slots[i].id]);
 }
 
