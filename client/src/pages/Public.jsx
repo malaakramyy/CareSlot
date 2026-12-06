@@ -1,9 +1,9 @@
-// Public pages: home, search, and login
+// Public pages: the home page and the login / register page
 import { useState } from 'react';
-import { api, useData, formValues } from '../api.js';
-import { State, DoctorCard, Pager, Form, Field } from '../components.jsx';
+import { api, formValues } from '../api.js';
+import { Form, Field } from '../components.jsx';
 
-// Texts of the "How it works" cards
+// Texts of the "How it works" cards: [title, description]
 const STEPS = [
   ['Choose a doctor', 'Search by name or filter by specialty. Each card shows experience and the visit fee.'],
   ['Pick a day and time', 'Choose a day on the calendar, then a free time. Fridays are days off.'],
@@ -25,6 +25,7 @@ export function Home({ user }) {
       </section>
       <h2>How it works</h2>
       <div className="grid">
+        {/* One card for each item of STEPS */}
         {STEPS.map(([title, text], i) => (
           <article className="card" key={title}>
             <span className="step">{i + 1}</span>
@@ -37,53 +38,13 @@ export function Home({ user }) {
   );
 }
 
-export function Doctors({ specialty }) {
-  const [filters, setFilters] = useState({ specialty: specialty || '', page: 1 });
-  // Remove empty filters and build the query string
-  const params = new URLSearchParams(Object.entries(filters).filter(([, v]) => v !== ''));
-  const doctors = useData(`/doctors?${params}`);
-  const specialties = useData('/specialties');
-  // Any filter change goes back to page 1
-  const set = (name) => (e) => setFilters({ ...filters, [name]: e.target.value, page: 1 });
-
-  return (
-    <>
-      <h1>Find a doctor</h1>
-      <div className="filters card">
-        <label>Name<input value={filters.search || ''} maxLength="60" onChange={set('search')} /></label>
-        <label>Specialty
-          <select value={filters.specialty} onChange={set('specialty')}>
-            <option value="">All</option>
-            {specialties.data?.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-          </select>
-        </label>
-        <label>City
-          <select value={filters.city || ''} onChange={set('city')}>
-            <option value="">All</option>
-            {['Cairo', 'Giza', 'Alexandria', 'Mansoura'].map((c) => <option key={c}>{c}</option>)}
-          </select>
-        </label>
-        <label>Max fee<input type="number" min="0" step="50" value={filters.maxFee || ''} onChange={set('maxFee')} /></label>
-        <label>Date<input type="date" value={filters.date || ''} onChange={set('date')} /></label>
-      </div>
-      <State {...doctors} />
-      {doctors.data && (
-        <>
-          <p role="status">{doctors.data.total} doctors found</p>
-          {doctors.data.total === 0 && <p className="card">No doctors match. Try removing a filter.</p>}
-          <div className="doctors">{doctors.data.items.map((d) => <DoctorCard key={d.id} doctor={d} />)}</div>
-          <Pager {...doctors.data} onChange={(page) => setFilters({ ...filters, page })} />
-        </>
-      )}
-    </>
-  );
-}
-
+// One page for both login and register. isNew = true shows the register form
 export function Login({ onLogin }) {
   const [isNew, setIsNew] = useState(false);
   return (
     <div className="narrow">
       <h1>{isNew ? 'Create account' : 'Log in'}</h1>
+      {/* Send the fields to /auth/register or /auth/login, then tell the app who logged in */}
       <Form button={isNew ? 'Register' : 'Log in'}
         onSubmit={async (e) => onLogin(await api(`/auth/${isNew ? 'register' : 'login'}`, 'POST', formValues(e)))}>
         {isNew && <Field label="Full name" name="name" required minLength="3" autoComplete="name" />}
