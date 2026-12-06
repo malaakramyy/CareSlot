@@ -1,43 +1,35 @@
-// Doctor page and booking
+// Doctor page: profile, choose a day, choose a time, then confirm (the form is in BookingForm.jsx)
 import { useState } from 'react';
-import { api, useData, formValues, formatDate, PAYMENT } from '../api.js';
-import { State, Form, Badge, Field } from '../components.jsx';
+import { useData, formatDate } from '../api.js';
+import { State, Badge } from '../components.jsx';
+import { BookingForm } from './BookingForm.jsx';
 
 const BOOKED = 'Booked';
 const CLASH = 'You already have a visit at this time';
 // Date as YYYY-MM-DD in the user's time zone (the value of a date box)
 const dayKey = (value) => new Date(value).toLocaleDateString('en-CA');
+// Time as HH:MM, for example 10:30
 const timeText = (value) => new Date(value).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 
 export function Doctor({ id, user }) {
   const doctor = useData(`/doctors/${id}`);
-  const [slot, setSlot] = useState(null);
-  const [day, setDay] = useState('');
-  if (!doctor.data) return <State {...doctor} />;
+  const [slot, setSlot] = useState(null); // The time the patient clicked
+  const [day, setDay] = useState(''); // The day the patient chose ('' = not chosen yet)
+  if (!doctor.data) return <State {...doctor} />; // Still loading, or an error
   const d = doctor.data;
 
   // Until the patient picks a day, show the first day that has a free time
   const firstFree = d.slots.find((s) => !s.is_booked);
   const selected = day || dayKey(firstFree ? firstFree.starts_at : Date.now());
   const isFriday = new Date(`${selected}T12:00`).getDay() === 5; // Friday is a day off
-  const times = d.slots.filter((s) => dayKey(s.starts_at) === selected);
+  const times = d.slots.filter((s) => dayKey(s.starts_at) === selected); // Only the chosen day
 
-  // Why a time cannot be chosen (null = free). d.mine = times this patient already booked
+  // Why a time cannot be chosen (null = free). d.mine = times this patient already booked.
+  // A time within 30 minutes of another booking is a clash
   const blocked = (s) => {
     if (d.mine.some((t) => Math.abs(new Date(t) - new Date(s.starts_at)) < 30 * 60000)) return CLASH;
     return s.is_booked ? BOOKED : null;
   };
-
-  async function book(event) {
-    const values = formValues(event);
-    try {
-      await api('/appointments', 'POST', { slotId: slot.id, reason: values.reason, urgency: values.urgency, payment: values.payment });
-    } catch (e) {
-      doctor.reload(); // The time may have just been booked
-      throw e;
-    }
-    location.hash = '#/appointments';
-  }
 
   return (
     <>
@@ -73,24 +65,13 @@ export function Doctor({ id, user }) {
         })}
       </div>
 
+      {/* Step 3 appears only after a free time is chosen */}
       {slot && !blocked(slot) && !isFriday && (
         <>
           <h2>3. Confirm {formatDate(slot.starts_at)}</h2>
-          {user?.role === 'patient' ? (
-            <Form button="Confirm booking" onSubmit={book}>
-              <Field label="What is the problem?" as="textarea" name="reason" required minLength="5" maxLength="500" rows="3" />
-              <label>How urgent?
-                <select name="urgency"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select>
-              </label>
-              {/* Payment is required: the booking cannot be sent without a choice */}
-              <Field label="Payment method" as="select" name="payment" required>
-                <option value="">Choose…</option>
-                {Object.entries(PAYMENT).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-              </Field>
-              <p>Visit fee: <strong>{d.fee} EGP</strong></p>
-              <p className="muted">In an emergency, call emergency services instead of booking online.</p>
-            </Form>
-          ) : <p className="card"><a href="#/login">Log in as a patient</a> to book this time.</p>}
+          {user?.role === 'patient'
+            ? <BookingForm slot={slot} fee={d.fee} reloadDoctor={doctor.reload} />
+            : <p className="card"><a href="#/login">Log in as a patient</a> to book this time.</p>}
         </>
       )}
     </>
