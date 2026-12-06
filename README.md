@@ -41,4 +41,4 @@ Each member worked on a feature branch (created from the shared `refactor` branc
 - `server/` API, security, jobs, database
 - `client/src/` React pages and components
 - `tests/` automated tests
-- `docs/` SRS, diagrams, wireframes, report, Arabic guide
+- `docs/` SRS, diagrams, wireframes, report, guide
