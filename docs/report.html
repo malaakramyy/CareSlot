@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8"><title>CareSlot Technical Report</title><style>
 @page{size:A4;margin:16mm 15mm}
 body{font:10.5pt/1.5 -apple-system,"Segoe UI",Arial,sans-serif;color:#1b1f2a}
-h1{font-size:22pt;margin:0 0 4px}h2{font-size:13pt;border-bottom:1px solid #c9ceda;padding-bottom:3px;margin:20px 0 8px}
+h1{font-size:22pt;margin:0 0 4px}h3{font-size:11.5pt;margin:14px 0 6px}h2{font-size:13pt;border-bottom:1px solid #c9ceda;padding-bottom:3px;margin:20px 0 8px}
 .meta{color:#444;font-size:9.5pt}table{border-collapse:collapse;width:100%;margin:8px 0;font-size:9.5pt}
 td,th{border:1px solid #c9ceda;padding:5px 7px;text-align:left;vertical-align:top}th{background:#eef0f6}
 img{max-width:100%}figure{margin:8px 0;break-inside:avoid}figcaption{font-size:9pt;color:#555;text-align:center}
@@ -57,7 +57,7 @@ img{max-width:100%}figure{margin:8px 0;break-inside:avoid}figcaption{font-size:9
 
 <h2>7. Testing and deployment</h2>
 <p>20 automated tests: 15 API tests on a real PostgreSQL database, 3 interface tests and 2 service tests (no database, no internet). GitHub Actions runs them on every push and pull request with a PostgreSQL service container. Production runs on Railway with a managed PostgreSQL database; the build uses the project Dockerfile and the migrations are run once by hand (npm run migrate).</p>
-<div class="pending">Screenshot pending: 9-ci-green.png<br>First pipeline run: all tests passed in GitHub Actions</div>
+<div class="shots"><figure><img src="screenshots/9-ci-green.jpg"><figcaption>GitHub Actions: CI passed on main after merging pull request #7</figcaption></figure><figure><img src="screenshots/13-ci-pr-run.jpg"><figcaption>GitHub Actions: CI also runs on every pull request</figcaption></figure><figure><img src="screenshots/14-npm-test.jpg"><figcaption>Local run of npm test: 20 passed, 0 failed</figcaption></figure><figure><img src="screenshots/15-railway-deploy.jpg"><figcaption>Railway: deployment successful (build, deploy, post-deploy)</figcaption></figure><figure><img src="screenshots/16-health.jpg"><figcaption>Health check endpoint /api/health</figcaption></figure><figure><img src="screenshots/17-api-docs.jpg"><figcaption>Interactive API documentation at /api/docs</figcaption></figure></div>
 
 <h2>8. Team work (Git)</h2>
 <p>Each member created a branch under her/his own name from the shared refactor branch, committed, and opened a pull request that was reviewed by another member before merging. After all pull requests were merged, refactor was merged into main, which Railway deploys.</p>
@@ -67,7 +67,7 @@ img{max-width:100%}figure{margin:8px 0;break-inside:avoid}figcaption{font-size:9
 <tr><td>Rawan Mohamed</td><td>rawan/appointment-lifecycle</td><td>Status rules, ratings, file upload and Cloudinary, database migrations, booking tests</td></tr>
 <tr><td>Retaj Mahmoud</td><td>retaj/admin-dashboard</td><td>Admin dashboard and charts, add and delete doctors, doctor times, top menu, admin and interface tests</td></tr>
 <tr><td>Youssef Osama</td><td>youssef/realtime-devops</td><td>WebSocket notifications, reminder job, API documentation, demo data, README and deployment</td></tr></table>
-<div class="pending">Screenshot pending: 10-github-prs.png<br>Pull requests of the team on GitHub</div>
+<div class="shots"><figure><img src="screenshots/10-github-prs.jpg"><figcaption>Merged pull requests of the team on GitHub</figcaption></figure><figure><img src="screenshots/12-github-repo.jpg"><figcaption>Repository page: branches, commit count and green deployments</figcaption></figure></div>
 <p><b>AI assistance:</b> AI tools (Claude) were used during development for drafting and reviewing code and documentation. The team reviewed and tested the code, and each member can explain the part listed above.</p>
 
 <h2>9. Limitations and future work</h2>
@@ -80,5 +80,5 @@ img{max-width:100%}figure{margin:8px 0;break-inside:avoid}figcaption{font-size:9
 <figure><img src="screenshots/5-my-appointments.png"><figcaption>Patient appointments: upcoming and passed</figcaption></figure><figure><img src="screenshots/6-doctor-times.png"><figcaption>Doctor adds free times</figcaption></figure>
 <figure><img src="screenshots/7-admin.png"><figcaption>Admin dashboard with drill-down</figcaption></figure><div class="mob"><figure><img src="screenshots/8-mobile.png"><figcaption>Mobile view (375 px)</figcaption></figure></div>
 </div>
-<div class="pending">Screenshot pending: 11-live-site.png<br>The deployed website on Railway</div>
+<h3>Live site, responsive layouts and extra screens</h3><div class="shots"><figure><img src="screenshots/11-live-site.jpg"><figcaption>The deployed website on Railway (HTTPS, desktop width)</figcaption></figure><figure><img src="screenshots/18-tablet-768.jpg"><figcaption>Tablet layout (768 px)</figcaption></figure><figure><img src="screenshots/19-mobile-375.jpg"><figcaption>Mobile layout (375 px)</figcaption></figure><figure><img src="screenshots/20-doctor-clash.jpg"><figcaption>Doctor page: a time that clashes with the patient's own visit is blocked</figcaption></figure><figure><img src="screenshots/21-receipt.jpg"><figcaption>Appointment receipt with its own number and the rating stars</figcaption></figure><figure><img src="screenshots/22-doctor-requests.jpg"><figcaption>Doctor view: accept, reject or complete booking requests</figcaption></figure></div>
 </body></html>
