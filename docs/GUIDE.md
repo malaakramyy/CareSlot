@@ -146,6 +146,7 @@ Each team member should work from their own account and follow this workflow:
 | Rawan | `rawan/appointment-lifecycle` |
 | Retaj | `retaj/admin-dashboard` |
 | Youssef | `youssef/realtime-devops` |
+| Steven | `steven/database-files` |
 
 All branches are created from `refactor` and merged back into it. After completing the integration, `refactor` is merged into `main`.
 

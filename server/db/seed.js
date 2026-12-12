@@ -62,9 +62,9 @@ for (let i = 0; i < doctors.length; i++) {
 const statuses = ['pending', 'confirmed', 'completed', 'completed', 'cancelled'];
 const slots = await query('SELECT id FROM slots WHERE doctor_id = 1 ORDER BY starts_at LIMIT 5');
 for (let i = 0; i < slots.length; i++) {
-  // Completed and cancelled visits belong to the past (we move them back 30 days)
+  // Completed and cancelled visits belong to the past (we move them back 4 weeks, so the weekday stays the same)
   if (statuses[i] === 'completed' || statuses[i] === 'cancelled') {
-    await query("UPDATE slots SET starts_at = starts_at - interval '30 days' WHERE id = $1", [slots[i].id]);
+    await query("UPDATE slots SET starts_at = starts_at - interval '28 days' WHERE id = $1", [slots[i].id]);
   }
   await query(
     'INSERT INTO appointments (slot_id,patient_id,reason,urgency,status,rating,payment_method) VALUES ($1,$2,$3,$4,$5,$6,$7)',
