@@ -26,14 +26,14 @@ const patientId = await addUser('Patient 1', 'patient1@careslot.com', 'patient')
 await addUser('Patient 2', 'patient2@careslot.com', 'patient');
 
 // ADD A NEW SPECIALTY HERE (the first one gets id 1, the second id 2 ...)
-const specialties = ['Cardiology', 'Dermatology', 'Pediatrics'];
+const specialties = ['Cardiology', 'Dermatology', 'Pediatrics', 'Neurology'];
 for (const name of specialties) await query('INSERT INTO specialties (name) VALUES ($1)', [name]);
 
 // ADD A NEW DEMO DOCTOR HERE: [name, city, fee, years of experience, specialty ids]
 const doctors = [
   ['Malak Ramy', 'Cairo', 400, 12, [1]], ['Rana Tamer', 'Giza', 300, 8, [2]],
   ['Rawan Mohamed', 'Cairo', 350, 6, [2]], ['Youssef Osama', 'Alexandria', 450, 10, [1]],
-  ['Retaj Mahmoud', 'Giza', 250, 5, [3]],
+  ['Retaj Mahmoud', 'Giza', 250, 5, [3]], ['Steven Rafik', 'Cairo', 300, 7, [4]],
 ];
 
 for (let i = 0; i < doctors.length; i++) {

@@ -36,8 +36,8 @@ test('login works and wrong password fails', async () => {
 
 test('search supports filters and pagination', async () => {
   const all = await call('/api/v1/doctors');
-  assert.equal(all.data.items.length, 5);
-  assert.equal(all.data.total, 5);
+  assert.equal(all.data.items.length, 6);
+  assert.equal(all.data.total, 6);
   // Three filters together: only one doctor matches
   const filtered = await call('/api/v1/doctors?specialty=1&city=Cairo&maxFee=400');
   assert.equal(filtered.data.total, 1);
